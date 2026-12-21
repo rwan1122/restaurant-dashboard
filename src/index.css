@@ -1,1 +1,5 @@
 @import "tailwindcss";
+
+@theme{
+  --color-cream: #FAF7F0;
+}
