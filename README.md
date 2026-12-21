@@ -1,75 +1,41 @@
-# React + TypeScript + Vite
+# Restaurant Orders Dashboard
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A single-screen orders dashboard for a restaurant, built with React, TypeScript and Tailwind CSS.
 
-Currently, two official plugins are available:
+**Live demo:** https://restaurant-dashboard-roan-nine.vercel.app
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+<!-- Add a screenshot here once you have one: ![Dashboard screenshot](./screenshot.png) -->
 
-## React Compiler
+## About
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+The dashboard shows a restaurant's orders at a glance: how many orders came in today, how many are still in progress, and today's revenue. Below the summary there is a recent-orders table with the customer, time, status and total for each order.
 
-## Expanding the ESLint configuration
+I built this project to practise two things I wanted on my CV: **Tailwind CSS** (all the styling is utility classes, there is no separate stylesheet for components) and **TypeScript** (the order data has a typed shape, and the status is a union of the four possible values instead of a plain string).
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## What it does
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- **Sidebar navigation** with an active state, built as real buttons so it works with the keyboard.
+- **Summary cards** whose numbers are all calculated from the order data, not typed by hand: total orders, in progress (preparing + served), and revenue.
+- **Order status** shown with both a colour and the word, so it does not rely on colour alone.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## Built with
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+- React
+- TypeScript
+- Tailwind CSS
+- Vite
+
+## Status
+
+This is a work in progress. Still to come:
+
+- The header (title, search, date filter)
+- The recent orders table
+- The mobile layout with a collapsible sidebar
+
+## Running it locally
 
 ```
-
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+npm install
+npm run dev
 ```
