@@ -1,4 +1,4 @@
-export function Logo({bg = 'light'}: {bg: 'dark' | 'light'}){
+export function Logo({bg = 'light'}: {bg?: 'dark' | 'light'}){
   return(
     <div className='px-3 py-2 flex gap-1.5 items-center font-bold'>
       <div className='bg-amber-400 rounded-lg px-3 py-1 text-slate-900 cursor-pointer font-serif'>T</div>
