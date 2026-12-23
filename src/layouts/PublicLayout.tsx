@@ -4,14 +4,16 @@ import { Footer } from "../components/Footer";
 
 export function PublicLayout(){
   return(
-    <div className="bg-cream h-lvh">
+    <div className="bg-cream min-h-screen flex flex-col">
       {/* header */}
       <Header />
 
       <hr className="border-stone-200 "/>
 
       {/* outlet */}
-      <Outlet />
+      <main className="flex-1">
+        <Outlet />
+      </main>
 
       {/* footer */}
       <Footer />
