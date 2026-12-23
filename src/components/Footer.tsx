@@ -35,7 +35,7 @@ export function Footer(){
 
           <div>
             <p className='text-stone-400 mb-4 text-xs uppercase tracking-wider'>explore</p>
-            <div className=' flex flex-col gap-3'>
+            <div className=' flex flex-col gap-2'>
               {exploreLinks.map((link) => {
                 return(
                   <span>
