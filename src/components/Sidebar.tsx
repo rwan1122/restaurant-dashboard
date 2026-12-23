@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Logo } from './Logo';
 
 
 type sidebarLinksType = {
@@ -38,10 +39,7 @@ export function Sidebar(){
 
   return(
     <div className='bg-slate-900 text-slate-300 shrink-0 w-56 h-screen'>
-        <div className='px-3 py-2 my-2 flex gap-1.5 items-center font-bold'>
-          <div className='bg-amber-400 rounded-lg px-3 py-1 text-slate-900 cursor-pointer '>T</div>
-          <span className='text-white tracking-wider'>Tablaya</span>
-        </div>
+        <Logo bg='dark' />
 
         <hr className='border-stone-200 w-full h-px my-2'/>
 

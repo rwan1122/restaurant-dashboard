@@ -2,4 +2,7 @@
 
 @theme{
   --color-cream: #FAF7F0;
+  --font-serif: 'Fraunces', serif;
+  --font-sans: 'Inter', sans-serif;
+  --font-arabic: 'Cairo', sans-serif;
 }
