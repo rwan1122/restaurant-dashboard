@@ -38,7 +38,9 @@ export function Footer(){
             <div className=' flex flex-col gap-3'>
               {exploreLinks.map((link) => {
                 return(
-                  <NavLink key={link.id} to={`${link.path}`} className='text-white text-sm'>{link.title}</NavLink>
+                  <span>
+                    <NavLink key={link.id} to={`${link.path}`} className='text-white text-sm'>{link.title}</NavLink>
+                  </span>
                 )
               })}
             </div>
