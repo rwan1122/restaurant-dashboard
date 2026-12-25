@@ -1,8 +1,9 @@
 import { NavLink } from "react-router";
+import { Container } from "../components/ui/Container";
 
 export function Home(){
   return(
-    <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 max-w-6xl m-auto py-20 px-10">
+    <Container addStyles="grid grid-cols-1 lg:grid-cols-2 gap-20 py-20">
       {/* left side */}
       <div className="flex flex-col gap-7">
         <div className="flex gap-2 items-center bg-white rounded-full border border-stone-300 px-5 py-2 max-w-fit">
@@ -71,6 +72,6 @@ export function Home(){
 
         </div>
       </div>
-    </div>
+    </Container>
   )
 }

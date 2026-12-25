@@ -1,5 +1,6 @@
 import { NavLink } from "react-router";
 import { Logo } from './Logo';
+import { Container } from "./ui/Container";
 
 export type navLinksType = {
   id: string
@@ -33,7 +34,7 @@ const navLinkClass = ({isActive}: {isActive: boolean}) =>
 export function Header(){
   return(
     <div className="bg-cream sticky top-0 z-50">
-      <div className="flex items-center justify-between max-w-6xl m-auto py-2">
+      <Container addStyles="flex items-center justify-between py-2">
         {/* left side */}
         <div className="flex items-center gap-10">
           {/* logo */}
@@ -63,7 +64,7 @@ export function Header(){
             </NavLink>
           </nav>
         </div>
-      </div>
+      </Container>
     </div>
   )
 }
