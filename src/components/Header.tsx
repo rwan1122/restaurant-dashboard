@@ -59,7 +59,7 @@ export function Header(){
 
             <NavLink to='/menu' className='bg-slate-900 text-white px-5 py-1.5 rounded-full flex justify-between items-center gap-2 transition-transform scale-100 duration-300 hover:scale-110'>
               <span className="inline-flex items-center justify-center">See the menu</span>
-              <img src="arrow-right-long-solid-full.svg" alt="arrow" />
+              <img src="./arrow-right-long-solid-full.svg" alt="" />
             </NavLink>
           </nav>
         </div>
