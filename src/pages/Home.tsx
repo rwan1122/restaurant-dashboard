@@ -13,7 +13,7 @@ export function Home(){
 
         <h1 className="font-serif text-5xl lg:max-w-3/5">
           <span className="text-slate-900">The tray the whole table </span>
-          <span className="text-amber-400 italic">eats from.</span>
+          <span className="text-amber-600 italic">eats from.</span>
         </h1>
 
         <p className="text-stone-600 lg:max-w-5/6">
