@@ -5,6 +5,7 @@ import { Home } from './pages/Home';
 import { Dashboard } from './pages/Dashboard';
 import { About } from './pages/About';
 import { Menu } from './pages/Menu';
+import { Credits } from './pages/Credits';
 import './App.css';
 
 
@@ -15,6 +16,7 @@ function App() {
         <Route path='/' element={<Home />} />
         <Route path='/about' element={<About />} />
         <Route path='/menu' element={<Menu />} />
+        <Route path='/credits' element={<Credits />} />
       </Route>
       
       <Route path='/admin' element={<AdminLayout />}>
