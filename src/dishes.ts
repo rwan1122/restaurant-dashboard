@@ -1,6 +1,6 @@
-// Tablaya — menu data
+// Tabliya — menu data
 // Real Egyptian dishes, real photos: Pexels, Pixabay and Wikimedia Commons (free licences).
-// Each dish carries its photo credit; the full list is in PHOTO-CREDITS.md.
+// Each dish carries its photo credit; the credits page renders the full list from this file.
 
 export type DishCategory = "mezze" | "mains" | "grills" | "desserts" | "drinks";
 
