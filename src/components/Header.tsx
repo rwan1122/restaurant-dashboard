@@ -1,5 +1,5 @@
 import { NavLink } from "react-router";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { Logo } from './Logo';
 import { Container } from "./ui/Container";
 
@@ -34,10 +34,6 @@ const navLinkClass = ({isActive}: {isActive: boolean}) =>
 
 export function Header(){
   const [isOpen, setIsOpen] = useState(false); 
-
-  // useEffect(() => {
-  //   isOpen? 
-  // }, [isOpen])
 
   return(
     <div className="bg-cream sticky top-0 z-50">
