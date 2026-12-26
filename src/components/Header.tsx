@@ -99,7 +99,7 @@ export function Header(){
             <hr className="mx-5 mb-6 border-stone-200"/>
 
             <div className="px-5">
-              <nav className="items-center">
+              <nav className="items-center max-w-100 mx-auto">
                 <NavLink to='/menu' className="bg-slate-900 px-5 py-2 rounded-full block text-center text-white transition-transform scale-100 duration-300 hover:scale-110 my-2">
                   See the menu
                 </NavLink>
