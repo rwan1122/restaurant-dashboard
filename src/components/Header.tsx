@@ -1,5 +1,5 @@
 import { NavLink } from "react-router";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Logo } from './Logo';
 import { Container } from "./ui/Container";
 
@@ -35,10 +35,13 @@ const navLinkClass = ({isActive}: {isActive: boolean}) =>
 export function Header(){
   const [isOpen, setIsOpen] = useState(false); 
 
-  function closeMenu(){
-    setIsOpen(false);
-    document.body.classList.remove('overflow-hidden')
-  }
+  useEffect(() => {
+    document.body.classList.toggle('overflow-hidden', isOpen);
+
+    return() => {
+      document.body.classList.remove('overflow-hidden')
+    }
+  }, [isOpen])
 
   return(
     <div className="bg-cream sticky top-0 z-50">
@@ -73,10 +76,7 @@ export function Header(){
           </nav>
         </div>
 
-        <button className="lg:hidden cursor-pointer border border-stone-200 rounded-xl p-2" aria-label="Open menu" aria-expanded={isOpen} onClick={() => {
-          setIsOpen(true);
-          document.body.classList.add('overflow-hidden');
-        }}>
+        <button className="lg:hidden cursor-pointer border border-stone-200 rounded-xl p-2" aria-label="Open menu" aria-expanded={isOpen} onClick={() => {setIsOpen(true)}}>
           <img src="./bars-solid-full.svg" alt="" className="size-6"/>
         </button>
 
@@ -85,7 +85,7 @@ export function Header(){
           <div className="bg-cream fixed inset-0 z-100 py-2">
             <div className="flex justify-between items-center px-5">
               <Logo />
-              <button aria-label="Close menu" className="lg:hidden cursor-pointer border border-stone-200 rounded-xl p-2" onClick={closeMenu}>
+              <button aria-label="Close menu" className="lg:hidden cursor-pointer border border-stone-200 rounded-xl p-2" onClick={() => {setIsOpen(false)}}>
                 <img src="./xmark-solid-full.svg" alt="" className="size-6"/>
               </button>
             </div>
@@ -94,7 +94,7 @@ export function Header(){
               {navLinks.map((link) => {
                 return(
                   <span key={link.id} className="text-3xl font-serif text-slate-900 py-4">
-                    <NavLink to={link.path} onClick={closeMenu}>
+                    <NavLink to={link.path} onClick={() => {setIsOpen(false)}}>
                         {link.title}
                       </NavLink>
                   </span>
@@ -106,11 +106,11 @@ export function Header(){
 
             <div className="px-5">
               <nav className="items-center max-w-60 mx-auto">
-                <NavLink to='/menu' className="bg-slate-900 px-5 py-2 rounded-full block text-center text-white transition-transform scale-100 duration-300 hover:scale-110 my-2" onClick={closeMenu}>
+                <NavLink to='/menu' className="bg-slate-900 px-5 py-2 rounded-full block text-center text-white transition-transform scale-100 duration-300 hover:scale-110 my-2" onClick={() => {setIsOpen(false)}}>
                   See the menu
                 </NavLink>
 
-                <NavLink to='/admin' className="flex justify-center gap-1 bg-white px-5 py-2 border border-stone-200 rounded-full transition-transform scale-100 duration-300 hover:scale-110 my-2" onClick={closeMenu}>
+                <NavLink to='/admin' className="flex justify-center gap-1 bg-white px-5 py-2 border border-stone-200 rounded-full transition-transform scale-100 duration-300 hover:scale-110 my-2" onClick={() => {setIsOpen(false)}}>
                   <img src="lock-solid-full.svg" alt="" />
                   <span className="text-slate-900">Staff login</span>
                 </NavLink>
