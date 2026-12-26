@@ -48,7 +48,7 @@ export function Home(){
 
       {/* right side */}
       <div className="border border-amber-400 rounded-4xl p-2 relative">
-        <img src="./Egyptian_food_Koshary.jpg" alt="koshary" className="rounded-4xl size-full object-cover"/>
+        <img src="./plates/Egyptian_food_Koshary.jpg" alt="koshary" className="rounded-4xl size-full object-cover"/>
 
         <div className="absolute top-0 right-3 rounded-full border border-stone-300 bg-white px-3 py-2 flex gap-2 text-xs">
           <img src="./star.svg" alt="" />
@@ -57,7 +57,7 @@ export function Home(){
         </div>
 
         <div className="absolute -bottom-4 left-7 bg-white rounded-2xl shadow shadow-stone-500 p-3 text-sm flex gap-2 w-1/2">
-          <img src="./koshary2.jpg" alt="koshary" className="size-12 rounded-xl"/>
+          <img src="./plates/koshary2.jpg" alt="koshary" className="size-12 rounded-xl"/>
 
           <div className="text-xs">
             <p className="uppercase text-amber-400">today's tray</p>
