@@ -70,7 +70,7 @@ export function Footer(){
 
         <div className='flex flex-col sm:flex-row gap-4 justify-between text-stone-500 text-xs'>
           <p>&copy; 2026 Tabliya. A fictional restaurant, built as a portfolio project.</p>
-          <p>Dish photos from Wikimedia Commons &middot; <a href="https://commons.wikimedia.org/wiki/Main_Page" className='underline decoration-1'>photo credits</a></p>
+          <p>Dish photos from Pexels, Pixabay and Wikimedia Commons &middot; <a href="https://commons.wikimedia.org/wiki/Main_Page" className='underline decoration-1'>photo credits</a></p>
         </div>
       </Container> 
     </div>
