@@ -3,7 +3,7 @@ import { Container } from "../components/ui/Container";
 
 export function Home(){
   return(
-    <Container addStyles="grid grid-cols-1 lg:grid-cols-2 gap-20 py-10 lg:py-20">
+    <Container addStyles="grid grid-cols-1 lg:grid-cols-2 items-center gap-20 py-10 lg:py-20">
       {/* left side */}
       <div className="flex flex-col gap-7">
         <div className="flex gap-2 items-center bg-white rounded-full border border-stone-300 px-5 py-2 max-w-fit">
@@ -46,7 +46,7 @@ export function Home(){
       </div>
 
       {/* right side */}
-      <div className="border border-amber-400 rounded-4xl p-2 relative">
+      <div className="border border-amber-400 rounded-4xl p-2 relative aspect-[1.44]">
         <img src="./plates/koshari-hero.jpg" alt="koshary" className="rounded-4xl size-full object-cover"/>
 
         <div className="absolute top-0 right-3 rounded-full border border-stone-300 bg-white px-3 py-2 flex gap-2 text-xs">
