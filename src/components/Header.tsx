@@ -2,7 +2,6 @@ import { NavLink } from "react-router";
 import { useState } from "react";
 import { Logo } from './Logo';
 import { Container } from "./ui/Container";
-import {type ReactNode } from "react";
 
 export type navLinksType = {
   id: string
