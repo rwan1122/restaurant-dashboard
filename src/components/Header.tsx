@@ -77,7 +77,7 @@ export function Header(){
         {/* overlay */}
         {isOpen && 
           <div className="bg-cream fixed inset-0 z-100 py-2">
-            <div className="flex justify-between items-center px-10">
+            <div className="flex justify-between items-center px-5">
               <Logo />
               <button aria-label="Close menu" className="lg:hidden cursor-pointer border border-stone-200 rounded-xl p-2" onClick={() => {
                 setIsOpen(false)

@@ -17,7 +17,7 @@ export function Footer(){
   return(
     <div className="bg-slate-900 py-20">
       <Container>
-        <div className='grid grid-cols-[1.5fr_1fr_1.5fr_1fr] gap-6 pb-20'>
+        <div className='grid grid-cols-1 sm:grid-cols-[2fr_1fr] lg:text-left lg:grid-cols-[1.5fr_1fr_1.5fr_1fr] gap-x-6 gap-y-10 pb-20'>
           <div className='flex flex-col gap-5'>
             <Logo bg='dark' />
 
@@ -68,7 +68,7 @@ export function Footer(){
 
         <hr className="border-gray-700 mb-8" />
 
-        <div className='flex justify-between text-stone-500 text-xs'>
+        <div className='flex flex-col sm:flex-row gap-4 justify-between text-stone-500 text-xs'>
           <p>&copy; 2026 Tabliya. A fictional restaurant, built as a portfolio project.</p>
           <p>Dish photos from Wikimedia Commons &middot; <a href="https://commons.wikimedia.org/wiki/Main_Page" className='underline decoration-1'>photo credits</a></p>
         </div>

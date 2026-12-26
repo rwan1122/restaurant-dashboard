@@ -17,20 +17,19 @@ export function Home(){
           <span className="text-amber-600 italic">eats from.</span>
         </h1>
 
-        <p className="text-stone-600 lg:max-w-5/6">
+        <p className="text-stone-600 lg:max-w-5/6 text-center lg:text-left">
           A small Egyptian kitchen cooking twenty dishes the way they are made at home. No plates, no portions. One big round tray, and everyone reaching in.
         </p>
 
-        <div className="flex items-center gap-5 flex-wrap">
+        <div className="flex items-center justify-center lg:justify-normal gap-5 flex-wrap">
           <NavLink to='/menu' className='bg-slate-900 text-white px-5 py-1.5 rounded-full flex justify-between items-center gap-2 transition-transform scale-100 duration-300 hover:scale-110'>
             <span className="inline-flex items-center justify-center">See the menu</span>
-            <img src="./arrow-right-long-solid-full.svg" alt="" />
           </NavLink>
 
           <NavLink to='/about' className="text-slate-900 bg-white px-5 py-1.5 rounded-full flex justify-between items-center gap-2 transition-transform scale-100 duration-300 hover:scale-110 border border-stone-300">Our story</NavLink>
         </div>
 
-        <div className="flex divide-x-1 divide-solid divide-stone-300 text-xs lg:text-sm">
+        <div className="flex divide-x-1 divide-solid divide-stone-300 mx-auto lg:mx-0 text-xs lg:text-sm">
           <div className="pr-5 lg:pr-10">
             <p className="uppercase tracking-wider text-stone-500 mb-1">open today</p>
             <p className="text-slate-900">12:00 - 23:30</p>
@@ -56,7 +55,7 @@ export function Home(){
           <span>4.8 &middot; 1,240 reviews</span>
         </div>
 
-        <div className="absolute -bottom-6 lg:-bottom-4 left-2 lg:left-7 bg-white rounded-2xl shadow shadow-stone-500 p-3 text-xs lg:text-sm flex gap-2 w-56 lg:w-1/2">
+        <div className="absolute -bottom-6 left-4  bg-white rounded-2xl shadow shadow-stone-500 p-3 text-xs lg:text-sm flex gap-2 w-56">
           <img src="./plates/koshary2.jpg" alt="koshary" className="size-12 rounded-xl"/>
 
           <div className="text-xs">
