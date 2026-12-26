@@ -29,7 +29,7 @@ export function Home(){
           <NavLink to='/about' className="text-slate-900 bg-white px-5 py-1.5 rounded-full flex justify-between items-center gap-2 transition-transform scale-100 duration-300 hover:scale-110 border border-stone-300">Our story</NavLink>
         </div>
 
-        <div className="flex divide-x-1 divide-solid divide-stone-300 mx-auto lg:mx-0 text-xs lg:text-sm">
+        <div className="flex divide-x divide-solid divide-stone-300 mx-auto lg:mx-0 text-xs lg:text-sm">
           <div className="pr-5 lg:pr-10">
             <p className="uppercase tracking-wider text-stone-500 mb-1">open today</p>
             <p className="text-slate-900">12:00 - 23:30</p>
