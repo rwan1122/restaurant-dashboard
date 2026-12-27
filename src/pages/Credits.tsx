@@ -1,5 +1,13 @@
 import { Container } from "../components/ui/Container";
-import { dishes } from "../dishes";
+import { dishes, type DishCredit } from "../dishes";
+
+const heroCredit : DishCredit = {
+    author: "Dina Said",
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    source: "https://commons.wikimedia.org/wiki/File:Egyptian_food_Koshary.jpg",
+    
+  }
 
 
 function attPhoto(licence: string){
@@ -7,7 +15,13 @@ function attPhoto(licence: string){
 }
 
 function num(){
-  return(dishes.filter((dish) => attPhoto(dish.credit.licence)).length);
+  let creditedDishes = dishes.filter((dish) => attPhoto(dish.credit.licence)).length;
+
+  if(attPhoto(heroCredit.licence)){
+    creditedDishes++
+  }
+
+  return(creditedDishes);
 }
 
 
@@ -42,6 +56,30 @@ export function Credits(){
         </div>
       </div>
 
+
+      {/* hero credit */}
+      <div className="border border-stone-200 rounded-2xl bg-white p-5 lg:p-8 mt-5 flex flex-col gap-2 max-w-3xl">
+        <span className="text-slate-900 text-xl font-serif">The photo on the home page credit</span>
+
+        <div className="text-sm">
+          <span className="text-stone-600">Photo: </span>
+          <span className="text-slate-900">{heroCredit.author}</span>
+        </div>
+
+        <div className="flex justify-between items-center text-xs">
+          <p className="text-slate-900">
+            <a href={heroCredit.licenceUrl} target="_blank" rel="noreferrer" className="underline">{heroCredit.licence}</a> &middot; <a href={heroCredit.source} target="_blank" rel="noreferrer" className="underline">photo page</a>
+          </p>
+
+          {attPhoto(heroCredit.licence) && 
+            <p className="border border-amber-600 rounded-full px-2 py-0.5 bg-amber-100">
+              attribution required
+            </p>
+          }
+        </div>
+      </div>
+
+      {/* dishes credit */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 my-5">
         {dishes.map((dish) => {
           return(
