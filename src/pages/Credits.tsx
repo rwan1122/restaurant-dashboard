@@ -2,7 +2,7 @@ import { Container } from "../components/ui/Container";
 import { dishes } from "../dishes";
 
 
-function attPhoto(licence){
+function attPhoto(licence: string){
   return licence.includes('CC BY');
 }
 
