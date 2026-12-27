@@ -1,5 +1,5 @@
 import { Container } from "../components/ui/Container";
-import { categories, dishesByCategory } from "../dishes";
+import { categories } from "../dishes";
 
 export function Menu(){
   return(
