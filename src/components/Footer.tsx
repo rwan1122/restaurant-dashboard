@@ -24,11 +24,11 @@ export function Footer(){
             <p className='text-stone-500 text-sm'>Egyptian home cooking, served the way it should be: one big tray in the middle of the table and everyone reaching in.</p>
 
             <div className='flex gap-3'>
-              <a href='https://www.instagram.com' className='bg-zinc-600 size-10 rounded-full self-center flex justify-center items-center'>
+              <a href='https://www.instagram.com' target="_blank" rel="noreferrer" className='bg-zinc-600 size-10 rounded-full self-center flex justify-center items-center'>
                 <img src="/instagram.svg" alt="instagram" className='size-5' />
               </a>
 
-              <a href='https://www.facebook.com' className='bg-zinc-600 size-10 rounded-full flex justify-center items-center' >
+              <a href='https://www.facebook.com' target="_blank" rel="noreferrer" className='bg-zinc-600 size-10 rounded-full flex justify-center items-center' >
                 <img src="/facebook.svg" alt="facebook" className='size-5' />
               </a>
             </div>

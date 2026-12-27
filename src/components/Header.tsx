@@ -135,11 +135,11 @@ export function Header(){
             </div>
 
             <div className='flex gap-3 my-6 mx-5'>
-              <a href='https://www.instagram.com' className="bg-slate-900 size-10 rounded-full self-center flex justify-center items-center">
+              <a href='https://www.instagram.com' target="_blank" rel="noreferrer" className="bg-slate-900 size-10 rounded-full self-center flex justify-center items-center">
                 <img src="/instagram.svg" alt="instagram" className='size-5' />
               </a>
 
-              <a href='https://www.facebook.com' className="bg-slate-900 size-10 rounded-full flex justify-center items-center" >
+              <a href='https://www.facebook.com' target="_blank" rel="noreferrer" className="bg-slate-900 size-10 rounded-full flex justify-center items-center" >
                 <img src="/facebook.svg" alt="facebook" className='size-5' />
               </a>
             </div>
