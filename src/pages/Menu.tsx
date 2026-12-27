@@ -1,5 +1,5 @@
 import { Container } from "../components/ui/Container";
-import { categories } from "../dishes";
+import { categories, dishes } from "../dishes";
 
 export function Menu(){
   return(
@@ -15,10 +15,10 @@ export function Menu(){
         Everything is cooked the way it is made at home, and served on one big round tray in the middle of the table. Prices in EGP.
       </p>
 
-      <div className="flex gap-4">
+      <div className="flex flex-wrap gap-4">
         {categories.map((category) => {
           return(
-            <div className="border border-stone-300 px-3 py-1 text-slate-900 rounded-full bg-white">
+            <div key={category.id} className="border border-stone-300 px-3 py-1 text-slate-900 rounded-full bg-white">
               {category.labelEn}
             </div>
           )
@@ -30,18 +30,35 @@ export function Menu(){
       <div>
         {categories.map((category) => {
           return(
-            <>
+            <div key={category.id} className="mb-16">
               <div className="flex gap-2 items-end">
-                <span className="text-xl font-serif text-slate-900">{category.labelEn}</span>
-                <span className="text-stone-500 font-arabic text-xs">{category.labelAr}</span>
+                <span className="text-2xl font-serif text-slate-900">{category.labelEn}</span>
+                <span className="text-stone-600 font-arabic text-xs">{category.labelAr}</span>
               </div>
 
-              <hr className="border-stone-200 my-3"/>
+              <hr className="border-stone-200 my-5"/>
 
-              <div>
-                
+              <div className="grid md:grid-cols-2 gap-x-20">
+                {dishes.filter((dish) => dish.category === category.id).map((dish) => {
+                  return(
+                    <div key={dish.id} className="flex gap-3 py-5 border-b border-b-stone-200">
+                      <img src={dish.image} alt="" className="rounded-2xl size-19 "/>
+
+                      <div className="min-w-0 flex-1">
+                        <div className="flex flex-wrap gap-x-2 gap-y-1 items-end">
+                          <span className="text-lg text-slate-900 font-serif">{dish.nameEn}</span>
+                          <span className="text-sm text-stone-600 font-arabic">{dish.nameAr}</span>
+                        </div>
+
+                        <p className="text-stone-600 my-2 text-xs line-clamp-2">{dish.descriptionEn}</p>
+                      </div>
+
+                      <p className="font-serif text-slate-900 text-lg whitespace-nowrap">EGP {dish.price}</p>
+                    </div>
+                  )
+                })}
               </div>
-            </>
+            </div>
           )
         })}
       </div>
