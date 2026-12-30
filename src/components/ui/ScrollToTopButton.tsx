@@ -20,7 +20,7 @@ export function ScrollToTopButton(){
   return(
     <>
       {isVisible &&
-        <button aria-label="Back to top" className="fixed right-10 bottom-15 bg-slate-900 rounded-full shadow shadow-stone-500 cursor-pointer"  onClick={() => {
+        <button aria-label="Back to top" className="fixed right-10 bottom-15 bg-slate-900 rounded-full shadow shadow-stone-500 cursor-pointer" onClick={() => {
           window.scrollTo(0,0)
         }}>
           <img src="/arrow-right-long-solid-full.svg" alt="" className="-rotate-90 p-2 size-10"/>
