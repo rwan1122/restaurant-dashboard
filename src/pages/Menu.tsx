@@ -18,9 +18,9 @@ export function Menu(){
       <div className="flex flex-wrap gap-4">
         {categories.map((category) => {
           return(
-            <div key={category.id} className="border border-stone-300 px-3 py-1 text-slate-900 rounded-full bg-white">
+            <a href={`#${category.id}`} key={category.id} className="border border-stone-300 px-3 py-1 text-slate-900 rounded-full bg-white hover:bg-slate-900 hover:text-white focus-visible:bg-slate-900 focus-visible:text-white focus-visible:outline-none">
               {category.labelEn}
-            </div>
+            </a>
           )
         })}
       </div>
@@ -30,7 +30,7 @@ export function Menu(){
       <div>
         {categories.map((category) => {
           return(
-            <div key={category.id} className="mb-16">
+            <div id={category.id} key={category.id} className="mb-16 scroll-mt-20">
               <div className="flex gap-2 items-end">
                 <span className="text-2xl font-serif text-slate-900">{category.labelEn}</span>
                 <span className="text-stone-600 font-arabic text-xs">{category.labelAr}</span>
