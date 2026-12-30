@@ -18,7 +18,7 @@ function App() {
         <Route path='/about' element={<About />} />
         <Route path='/menu' element={<Menu />} />
         <Route path='/credits' element={<Credits />} />
-        <Route path='/notfound' element={<NotFound />}/>
+        <Route path='*' element={<NotFound />}/>
       </Route>
       
       <Route path='/admin' element={<AdminLayout />}>

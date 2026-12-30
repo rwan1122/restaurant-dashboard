@@ -1,12 +1,26 @@
+import { NavLink } from "react-router";
 import { Container } from "../components/ui/Container";
 
 export function NotFound(){
   return(
-    <Container addStyles="flex flex-col justify-center items-center h-100">
-      <h1 className="text-4xl text-slate-900">404</h1>
-      <p className="text-xl text-slate-700">Not Found</p>
+    <Container addStyles="py-10 lg:py-20 flex flex-col gap-8 h-100">
+      <p className="text-amber-500">404</p>
+      <h1 className="text-4xl">
+        <span className="text-slate-900">This table </span>
+        <span className="italic text-amber-500">isn't set</span>
+      </h1>
+      <p className="text-slate-700">The page you're looking for doesn't exist. It might have been moved, or the link could be incorrect. </p>
 
-      <a href="/" className="border border-stone-200 rounded-full px-4 py-2 mt-5 bg-white">Go home</a>
+
+      <div className="flex gap-7 items-center">
+        <NavLink to="/" className="bg-slate-900 text-white px-4 py-2 rounded-full">
+          <span>Back to home</span>
+        </NavLink>
+
+        <NavLink to="/menu" className="bg-white text-slate-900 border border-stone-200 px-4 py-2 rounded-full ">
+          <span>See the menu</span>
+        </NavLink>
+      </div>
     </Container>
   )
 }
