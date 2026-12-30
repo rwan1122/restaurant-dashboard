@@ -1,6 +1,5 @@
 import { SummaryCard } from '../components/SummaryCard';
-import { orders } from '../orders';
-import type { Order } from '../orders';
+import { orders, type Order } from '../orders';
 
 
 export function Dashboard(){
@@ -23,11 +22,24 @@ export function Dashboard(){
     return(todayDate);
   }
 
+  function getStatusStyle(status: {status: Order["status"]}){
+    if(status === 'Preparing'){
+      return(`bg-amber-100 text-amber-800`)
+    }else if(status === 'Served'){
+      return(`bg-blue-100 text-blue-800`)
+    }else if(status === "Delivered"){
+      return(`bg-green-100 text-green-800`)
+    }else{
+      return(`bg-red-100 text-red-800`)
+    }
+  }
+
   return (
     <div className=''>
+      {/* dashboard header */}
       <div className='bg-white px-5 py-3 flex justify-between items-center'>
         <div className="flex flex-col gap-y-1">
-          <h2 className="font-serif text-2xl text-slate-900">Orders</h2>
+          <h1 className="font-serif text-2xl text-slate-900">Orders</h1>
 
           <div className="text-slate-700 text-xs">
             <span>{getTodayDate()} </span>
@@ -50,15 +62,50 @@ export function Dashboard(){
         </div>
       </div>
 
-      <div className=''>
-        <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 m-5'>
-          <SummaryCard label={'Total orders'} value={`${orders.length}`} note={`cancelled ${orders.filter(order => order.status === 'Cancelled').length}`} tone='positive'/>
+      {/* dashboard data cards */}
+      <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 m-5'>
+        <SummaryCard label={'Total orders'} value={`${orders.length}`} note={`cancelled ${orders.filter(order => order.status === 'Cancelled').length}`} tone='positive'/>
 
-          <SummaryCard label={'In progress'} value={`${[...preparingOrders, ...servedOrders].length}`} note={`${preparingOrders.length} preparing . ${servedOrders.length} served`}/>
+        <SummaryCard label={'In progress'} value={`${[...preparingOrders, ...servedOrders].length}`} note={`${preparingOrders.length} preparing . ${servedOrders.length} served`}/>
 
-          <SummaryCard label={'Revenue today'} value={`EGP ${totalRevenue}`} note={`average EGP ${Math.round(totalRevenue/notCancelledOrders.length)} per order`} tone='positive'/>
-        </div>
+        <SummaryCard label={'Revenue today'} value={`EGP ${totalRevenue}`} note={`average EGP ${Math.round(totalRevenue/notCancelledOrders.length)} per order`} tone='positive'/>
       </div>
+
+      {/* dashboard recent orders */}
+      <div className="bg-white rounded-xl m-5">
+        <h2 className="text-slate-900 p-5">Recent orders</h2>
+
+        <table className="table-auto border-y border-y-stone-200 w-full">
+          <thead>
+            <tr className="">
+              <th className="uppercase text-sm text-slate-500 py-2 px-5 text-left" scope='col'>order</th>
+              <th className="uppercase text-sm text-slate-500 py-2 px-5 text-left" scope='col'>customer</th>
+              <th className="uppercase text-sm text-slate-500 py-2 px-5 text-left" scope='col'>time</th>
+              <th className="uppercase text-sm text-slate-500 py-2 px-5 text-left" scope='col'>status</th>
+              <th className="uppercase text-sm text-slate-500 py-2 text-right px-5" scope='col'>total</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            {orders.map((order) => {
+              return(
+                <tr key={order.id} className="border-t border-stone-200">
+                  <td className="py-3 px-5">{order.id}</td>
+                  <td className="py-3 px-5 text-slate-900">{order.customer}</td>
+                  <td className="py-3 px-5 text-slate-500">{order.time}</td>
+                  <td className="py-3 px-5">
+                    <span className={`${getStatusStyle(order.status)} px-4 py-1 rounded-full`}>
+                      {order.status}
+                    </span>
+                  </td>
+                  <td className="py-3 px-5 text-slate-900 text-right">EGP {order.total}</td>
+                </tr>
+              )
+            })}
+          </tbody>
+        </table>
+      </div>
+      
     </div>
   )
 }
