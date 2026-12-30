@@ -89,7 +89,7 @@ export function Credits(){
               <div className="px-5 pb-5 bg-white rounded-b-xl w-full flex-1">
                 <div className="flex flex-wrap gap-2 py-3">
                   <span className="font-serif text-slate-900">{dish.nameEn}</span>
-                  <span className="font-arabic text-stone-600">{dish.nameAr}</span>
+                  <span className="font-arabic text-stone-600" lang="ar">{dish.nameAr}</span>
                 </div>
 
                 <div className="text-sm">

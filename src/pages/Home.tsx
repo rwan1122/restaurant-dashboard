@@ -63,7 +63,7 @@ export function Home(){
             
             <div className="flex gap-1">
               <span className="font-serif text-slate-900">Koshari</span>
-              <span className="font-arabic text-stone-500">كشري</span>
+              <span className="font-arabic text-stone-500" lang="ar">كشري</span>
             </div>
 
             <p className="text-stone-500 mt-0.5">EGP 110</p>
