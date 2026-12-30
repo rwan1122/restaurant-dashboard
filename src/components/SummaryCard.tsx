@@ -2,7 +2,7 @@ type SummaryCardProps = {
   label: string
   value: string
   note?: string
-  tone?: 'netural' | 'positive'
+  tone?: 'neutral' | 'positive'
 }
 
 export function SummaryCard({label, value, note, tone}: SummaryCardProps){

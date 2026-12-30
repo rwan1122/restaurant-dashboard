@@ -41,7 +41,7 @@ export function Sidebar(){
     <div className='bg-slate-900 text-slate-300 shrink-0 w-56 h-screen'>
         <Logo bg='dark' />
 
-        <hr className='border-stone-200 w-full h-px my-2'/>
+        <hr className='border-stone-200 w-full my-2'/>
 
         <nav className='px-2'>
           {sidebarLinks.map((link) => {
