@@ -56,7 +56,7 @@ export function Home(){
         </div>
 
         <div className="absolute -bottom-6 left-4  bg-white rounded-2xl shadow shadow-stone-500 p-3 text-xs lg:text-sm flex gap-2 w-56">
-          <img src="./plates/koshary2.jpg" alt="koshary" className="size-12 rounded-xl"/>
+          <img src="./plates/koshary2.jpg" alt="koshary" className="size-12 object-cover rounded-xl"/>
 
           <div className="text-xs">
             <p className="uppercase text-amber-400">today's tray</p>
