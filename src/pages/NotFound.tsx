@@ -5,7 +5,7 @@ export function NotFound(){
   return(
     <Container addStyles="py-10 lg:py-20 flex flex-col gap-8 min-h-[60vh]">
       <p className="text-amber-600">404</p>
-      <h1 className="text-4xl font-serif">
+      <h1 className="text-5xl font-serif">
         <span className="text-slate-900">This table </span>
         <span className="italic text-amber-600">isn't set.</span>
       </h1>
