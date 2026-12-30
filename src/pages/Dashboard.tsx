@@ -1,7 +1,6 @@
 import { SummaryCard } from '../components/SummaryCard';
 import { orders } from '../orders';
 import type { Order } from '../orders';
-import { Container } from '../components/ui/Container';
 
 
 export function Dashboard(){
