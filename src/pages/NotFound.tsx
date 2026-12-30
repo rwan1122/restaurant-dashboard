@@ -3,7 +3,7 @@ import { Container } from "../components/ui/Container";
 
 export function NotFound(){
   return(
-    <Container addStyles="py-10 lg:py-20 flex flex-col gap-8 h-100">
+    <Container addStyles="py-10 lg:py-20 flex flex-col gap-8 min-h-[60vh]">
       <p className="text-amber-600">404</p>
       <h1 className="text-4xl font-serif">
         <span className="text-slate-900">This table </span>
@@ -12,7 +12,7 @@ export function NotFound(){
       <p className="text-stone-600">The page you're looking for doesn't exist. It might have been moved, or the link could be incorrect.</p>
 
 
-      <div className="flex gap-5 items-center">
+      <div className="flex gap-5 items-center flex-wrap">
         <NavLink to="/" className="bg-slate-900 text-white px-5 py-2 rounded-full transition-transform duration-300 hover:scale-110">
           <span>Back to home</span>
         </NavLink>
