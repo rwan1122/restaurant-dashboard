@@ -1,6 +1,7 @@
 import { Outlet } from "react-router";
 import { Header } from "../components/Header";
 import { Footer } from "../components/Footer";
+import { ScrollToTopButton } from "../components/ui/ScrollToTopButton";
 
 export function PublicLayout(){
   return(
@@ -14,6 +15,8 @@ export function PublicLayout(){
       <main className="flex-1">
         <Outlet />
       </main>
+
+      <ScrollToTopButton />
 
       {/* footer */}
       <Footer />
