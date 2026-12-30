@@ -7,7 +7,8 @@ export function Dashboard(){
   const preparingOrders = orders.filter((order) => order.status === 'Preparing');
   const servedOrders = orders.filter((order) => order.status === 'Served');
 
-  const totalRevenue = orders.reduce(getSum, 0)
+  const notCancelledOrders = orders.filter((order) => order.status !== 'Cancelled')
+  const totalRevenue = notCancelledOrders.reduce(getSum, 0)
 
   function getSum(sum: number, order:Order) {
     return sum + Math.round(order.total);
@@ -21,7 +22,7 @@ export function Dashboard(){
 
           <SummaryCard label={'In progress'} value={`${[...preparingOrders, ...servedOrders].length}`} note={`${preparingOrders.length} preparing . ${servedOrders.length} served`}/>
 
-          <SummaryCard label={'Revenue today'} value={`EGP ${totalRevenue}`} note={`average EGP ${Math.round(totalRevenue/orders.length)} per order`} tone='positive'/>
+          <SummaryCard label={'Revenue today'} value={`EGP ${totalRevenue}`} note={`average EGP ${Math.round(totalRevenue/notCancelledOrders.length)} per order`} tone='positive'/>
         </div>
       </div>
     </div>
