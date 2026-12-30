@@ -13,11 +13,11 @@ export function NotFound(){
 
 
       <div className="flex gap-5 items-center">
-        <NavLink to="/" className="bg-slate-900 text-white px-5 py-1.5 rounded-full transition-transform duration-300 hover:scale-110">
+        <NavLink to="/" className="bg-slate-900 text-white px-5 py-2 rounded-full transition-transform duration-300 hover:scale-110">
           <span>Back to home</span>
         </NavLink>
 
-        <NavLink to="/menu" className="bg-white text-slate-900 border border-stone-200 px-5 py-1.5 rounded-full transition-transform duration-300 hover:scale-110">
+        <NavLink to="/menu" className="bg-white text-slate-900 border border-stone-200 px-5 py-2 rounded-full transition-transform duration-300 hover:scale-110">
           <span>See the menu</span>
         </NavLink>
       </div>

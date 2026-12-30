@@ -22,11 +22,11 @@ export function Home(){
         </p>
 
         <div className="flex items-center justify-center lg:justify-normal gap-5 flex-wrap">
-          <NavLink to='/menu' className='bg-slate-900 text-white px-5 py-1.5 rounded-full transition-transform scale-100 duration-300 hover:scale-110'>
+          <NavLink to='/menu' className='bg-slate-900 text-white px-5 py-2 rounded-full transition-transform scale-100 duration-300 hover:scale-110'>
             <span className="inline-flex items-center justify-center">See the menu</span>
           </NavLink>
 
-          <NavLink to='/about' className="text-slate-900 bg-white px-5 py-1.5 rounded-full transition-transform scale-100 duration-300 hover:scale-110 border border-stone-300">Our story</NavLink>
+          <NavLink to='/about' className="text-slate-900 bg-white px-5 py-2 rounded-full transition-transform scale-100 duration-300 hover:scale-110 border border-stone-300">Our story</NavLink>
         </div>
 
         <div className="flex divide-x divide-solid divide-stone-300 mx-auto lg:mx-0 text-xs lg:text-sm">

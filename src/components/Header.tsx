@@ -90,7 +90,7 @@ export function Header(){
               </button>
             </div>
 
-            <nav className="flex flex-col gap-3 divide-y-1 divide-solid divide-stone-200 my-3 px-5">
+            <nav className="flex flex-col gap-3 divide-y divide-solid divide-stone-200 my-3 px-5">
               {navLinks.map((link) => {
                 return(
                   <span key={link.id} className="text-3xl font-serif text-slate-900 py-4">
