@@ -216,7 +216,7 @@ export const dishes: Dish[] = [
     category: "mezze",
     description: "ورق عنب محشي رز ولحمة مفرومة، متسوي في صلصة الطماطم.",
     descriptionEn: "Vine leaves stuffed with rice and minced beef, cooked in tomato sauce.",
-    price: 90,
+    price: 120,
     image: "/plates/waraq-enab-meat.jpg",
     credit: {
       author: "Valeria Boltneva",
