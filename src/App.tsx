@@ -7,6 +7,7 @@ import { About } from './pages/About';
 import { Menu } from './pages/Menu';
 import { Credits } from './pages/Credits';
 import './App.css';
+import { NotFound } from './pages/NotFound';
 
 
 function App() {
@@ -17,6 +18,7 @@ function App() {
         <Route path='/about' element={<About />} />
         <Route path='/menu' element={<Menu />} />
         <Route path='/credits' element={<Credits />} />
+        <Route path='/notfound' element={<NotFound />}/>
       </Route>
       
       <Route path='/admin' element={<AdminLayout />}>
