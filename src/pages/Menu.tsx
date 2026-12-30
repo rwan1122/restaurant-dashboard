@@ -42,7 +42,7 @@ export function Menu(){
                 {dishes.filter((dish) => dish.category === category.id).map((dish) => {
                   return(
                     <div key={dish.id} className="flex gap-3 py-5 border-b border-b-stone-200">
-                      <img src={dish.image} alt="" loading="lazy" className="rounded-2xl size-19"/>
+                      <img src={dish.image} alt="" loading="lazy" className="rounded-2xl size-19 object-cover flex-none"/>
 
                       <div className="min-w-0 flex-1">
                         <div className="flex flex-wrap gap-x-2 gap-y-1 items-end">
