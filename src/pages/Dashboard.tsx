@@ -37,7 +37,7 @@ export function Dashboard(){
   return (
     <div className=''>
       {/* dashboard header */}
-      <div className='bg-white px-5 py-3 flex justify-between items-center'>
+      <div className='bg-white px-5 py-3 flex justify-between items-center sticky top-0 border-b border-stone-200'>
         <div className="flex flex-col gap-y-1">
           <h1 className="font-serif text-2xl text-slate-900">Orders</h1>
 

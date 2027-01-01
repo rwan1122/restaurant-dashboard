@@ -38,7 +38,7 @@ export function Sidebar(){
   const [activeLink, setActiveLink] = useState('#01');
 
   return(
-    <div className='bg-slate-900 text-slate-300 shrink-0 w-56 h-screen'>
+    <div className='bg-slate-900 text-slate-300 shrink-0 w-56 sticky top-0 h-screen'>
         <Logo bg='dark' />
 
         <hr className='border-stone-200 w-full my-2'/>
