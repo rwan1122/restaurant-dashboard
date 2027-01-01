@@ -1,8 +1,11 @@
+import { useState } from 'react';
 import { SummaryCard } from '../components/SummaryCard';
 import { orders, type Order } from '../orders';
 
 
 export function Dashboard(){
+  const [searchOrder, setSearchOrder] = useState('');
+
   const preparingOrders = orders.filter((order) => order.status === 'Preparing');
   const servedOrders = orders.filter((order) => order.status === 'Served');
 
@@ -22,7 +25,7 @@ export function Dashboard(){
     return(todayDate);
   }
 
-  function getStatusStyle(status: {status: Order["status"]}){
+  function getStatusStyle(status: Order["status"]){
     if(status === 'Preparing'){
       return(`bg-amber-100 text-amber-800`)
     }else if(status === 'Served'){
@@ -34,10 +37,14 @@ export function Dashboard(){
     }
   }
 
+  const filteredOrders = searchOrder === ''? [...orders] : orders.filter((order) => {
+    return(order.customer.toLocaleLowerCase().includes(searchOrder.toLocaleLowerCase()) || order.id.includes(searchOrder))
+  });
+
   return (
     <div className=''>
       {/* dashboard header */}
-      <div className='bg-white px-5 py-3 flex justify-between items-center sticky top-0 border-b border-stone-200'>
+      <div className='bg-white px-5 py-3 flex justify-between items-center sticky top-0 z-10 border-b border-stone-200'>
         <div className="flex flex-col gap-y-1">
           <h1 className="font-serif text-2xl text-slate-900">Orders</h1>
 
@@ -50,11 +57,11 @@ export function Dashboard(){
 
         <div className="flex gap-2">
           <div className='border border-stone-200 rounded-lg flex gap-2 px-3 py-2'>
-            <button aria-label='search orders'>
-              <img src="magnifying-glass-solid-full.svg" alt="" />
-            </button>
+            <img src="magnifying-glass-solid-full.svg" alt="" />
 
-            <input type="text" name="order-name" id="searchOrder" placeholder='Search orders' className="text-sm outline-none"/>
+            <input type="text" name="order-name" aria-label='search orders' id="searchOrder" value={searchOrder} placeholder='Search orders' className="text-sm outline-none" onChange={(event) => {
+              setSearchOrder(event.target.value)
+            }}/>
           </div>
 
           <div className='rounded-full bg-gray-200 size-10'></div>
@@ -87,7 +94,8 @@ export function Dashboard(){
           </thead>
 
           <tbody>
-            {orders.map((order) => {
+            {filteredOrders.length !== 0?
+            filteredOrders.map((order) => {
               return(
                 <tr key={order.id} className="border-t border-stone-200">
                   <td className="py-3 px-5">{order.id}</td>
@@ -101,7 +109,12 @@ export function Dashboard(){
                   <td className="py-3 px-5 text-slate-900 text-right">EGP {order.total}</td>
                 </tr>
               )
-            })}
+            }) :
+            <tr>
+              <td className="text-center py-5 text-slate-900" colSpan={5}>No order matches this search</td>
+            </tr>
+            
+            }
           </tbody>
         </table>
       </div>
