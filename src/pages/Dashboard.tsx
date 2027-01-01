@@ -3,6 +3,7 @@ import { SummaryCard } from '../components/SummaryCard';
 import { orders, type Order } from '../orders';
 
 
+
 export function Dashboard(){
   const [searchOrder, setSearchOrder] = useState('');
 
@@ -44,7 +45,7 @@ export function Dashboard(){
   return (
     <div className=''>
       {/* dashboard header */}
-        <div className='bg-white px-5 py-3 sticky top-0 z-10 border-b border-stone-200 flex flex-col md:flex-row gap-5 justify-between items-center flex-1'>
+        <div className='bg-white px-5 py-3 sticky top-0 z-10 border-b border-stone-200 flex flex-col md:flex-row gap-5 justify-between items-start md:items-center flex-1'>
           <div className="flex flex-col gap-y-1">
             <h1 className="font-serif text-2xl text-slate-900">Orders</h1>
 
@@ -55,10 +56,10 @@ export function Dashboard(){
             </div>
           </div>
         
-          <div className='border border-stone-200 rounded-lg flex gap-2 px-3 py-2 min-w-full sm:min-w-80'>
+          <div className='border border-stone-200 rounded-lg flex gap-2 px-3 py-2 w-full md:w-80'>
             <img src="magnifying-glass-solid-full.svg" alt="" />
 
-            <input type="text" name="order-name" aria-label='search orders' id="searchOrder" value={searchOrder} placeholder='Search orders' className="text-sm outline-none" onChange={(event) => {
+            <input type="text" name="order-name" aria-label='search orders' id="searchOrder" value={searchOrder} placeholder='Search orders' className="text-sm outline-none flex-1" onChange={(event) => {
               setSearchOrder(event.target.value)
             }}/>
           </div>
@@ -78,15 +79,15 @@ export function Dashboard(){
       <div className="bg-white rounded-xl m-5">
         <h2 className="text-slate-900 p-5">Recent orders</h2>
 
-        <div className="overflow-x-auto w-25 md:w-full">
-          <table className="table-auto border-y border-stone-200 w-38 md:w-full">
+        <div className="overflow-x-auto">
+          <table className="table-auto border-y border-stone-200 min-w-150 w-full whitespace-nowrap">
             <thead className="">
               <tr className="border-b-2 border-stone-200">
-                <th className="uppercase text-sm text-slate-500 py-2 px-5 text-left" scope='col'>order</th>
-                <th className="uppercase text-sm text-slate-500 py-2 px-5 text-left" scope='col'>customer</th>
-                <th className="uppercase text-sm text-slate-500 py-2 px-5 text-left" scope='col'>time</th>
-                <th className="uppercase text-sm text-slate-500 py-2 px-5 text-left" scope='col'>status</th>
-                <th className="uppercase text-sm text-slate-500 py-2 text-right px-5" scope='col'>total</th>
+                <th className="uppercase text-sm text-slate-500 py-2 px-3 md:px-5 text-left" scope='col'>order</th>
+                <th className="uppercase text-sm text-slate-500 py-2 px-3 md:px-5 text-left" scope='col'>customer</th>
+                <th className="uppercase text-sm text-slate-500 py-2 px-3 md:px-5 text-left" scope='col'>time</th>
+                <th className="uppercase text-sm text-slate-500 py-2 px-3 md:px-5 text-left" scope='col'>status</th>
+                <th className="uppercase text-sm text-slate-500 py-2 text-right px-3 md:px-5" scope='col'>total</th>
               </tr>
             </thead>
 
@@ -95,15 +96,15 @@ export function Dashboard(){
               filteredOrders.map((order) => {
                 return(
                   <tr key={order.id} className="border-t border-stone-200">
-                    <td className="py-3 px-5">{order.id}</td>
-                    <td className="py-3 px-5 text-slate-900">{order.customer}</td>
-                    <td className="py-3 px-5 text-slate-500">{order.time}</td>
-                    <td className="py-3 px-5">
+                    <td className="py-3 px-3 md:px-5">{order.id}</td>
+                    <td className="py-3 px-3 md:px-5 text-slate-900">{order.customer}</td>
+                    <td className="py-3 px-3 md:px-5 text-slate-500">{order.time}</td>
+                    <td className="py-3 px-3 md:px-5">
                       <span className={`${getStatusStyle(order.status)} px-4 py-1 rounded-full`}>
                         {order.status}
                       </span>
                     </td>
-                    <td className="py-3 px-5 text-slate-900 text-right">EGP {order.total}</td>
+                    <td className="py-3 px-3 md:px-5 text-slate-900 text-right">EGP {order.total}</td>
                   </tr>
                 )
               }) :
