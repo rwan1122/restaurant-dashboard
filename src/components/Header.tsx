@@ -77,7 +77,7 @@ export function Header(){
         </div>
 
         <button className="lg:hidden cursor-pointer border border-stone-200 rounded-xl p-2" aria-label="Open menu" aria-expanded={isOpen} onClick={() => {setIsOpen(true)}}>
-          <img src="./bars-solid-full.svg" alt="" className="size-6"/>
+          <img src="/bars-solid-full.svg" alt="" className="size-6"/>
         </button>
 
         {/* overlay */}

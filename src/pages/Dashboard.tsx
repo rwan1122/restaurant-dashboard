@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useOutletContext } from 'react-router';
 import { SummaryCard } from '../components/SummaryCard';
 import { orders, type Order } from '../orders';
 
@@ -6,6 +7,8 @@ import { orders, type Order } from '../orders';
 
 export function Dashboard(){
   const [searchOrder, setSearchOrder] = useState('');
+
+  const {openSidebar} = useOutletContext<{openSidebar: () => void}>();
 
   const preparingOrders = orders.filter((order) => order.status === 'Preparing');
   const servedOrders = orders.filter((order) => order.status === 'Served');
@@ -43,17 +46,23 @@ export function Dashboard(){
   });
 
   return (
-    <div className=''>
+    <div >
       {/* dashboard header */}
-        <div className='bg-white px-5 py-3 sticky top-0 z-10 border-b border-stone-200 flex flex-col md:flex-row gap-5 justify-between items-start md:items-center flex-1'>
-          <div className="flex flex-col gap-y-1">
-            <h1 className="font-serif text-2xl text-slate-900">Orders</h1>
+        <div className="bg-white px-5 py-3 sticky top-0 z-10 border-b border-stone-200 flex flex-col md:flex-row gap-5 justify-between items-start md:items-center">
+          <div className="flex justify-between w-full md:w-auto items-center ">
+            <div className="flex flex-col gap-y-1">
+              <h1 className="font-serif text-2xl text-slate-900">Orders</h1>
 
-            <div className="text-slate-700 text-xs">
-              <span>{getTodayDate()} </span>
-              &middot;
-              <span> {orders.length} orders today</span>
+              <div className="text-slate-700 text-xs">
+                <span>{getTodayDate()} </span>
+                &middot;
+                <span> {orders.length} orders today</span>
+              </div>
             </div>
+
+            <button className="md:hidden border border-stone-200 rounded-xl p-2" aria-label="Open sidebar" onClick={() => {openSidebar()}}>
+              <img src="/bars-solid-full.svg" alt="" className="size-6"/>
+            </button>
           </div>
         
           <div className='border border-stone-200 rounded-lg flex gap-2 px-3 py-2 w-full md:w-80'>
