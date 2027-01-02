@@ -1,11 +1,11 @@
 import { useState } from 'react';
 import { useOutletContext } from 'react-router';
-import { SummaryCard } from '../components/SummaryCard';
-import { orders, type Order } from '../orders';
+import { SummaryCard } from '../../components/SummaryCard';
+import { orders, type Order } from '../../orders';
 
 
 
-export function Dashboard(){
+export function Orders(){
   const [searchOrder, setSearchOrder] = useState('');
 
   const {openSidebar} = useOutletContext<{openSidebar: () => void}>();
